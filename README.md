@@ -1,7 +1,6 @@
 # Aura FarmVIng
 
-A small mod for GTA VI on PC, running through VODKA. It plays your own music when Jason is posing, times a
-second song to the character switch, and starts the game's idle camera as soon as you rest him.
+A small mod for GTA VI on PC, running through VODKA. It plays your own music when Jason is resting alongside an early idle camera. Add an additional song when switching characters.
 
 Everything is set in a menu inside the game. It is one DLL in VODKA's `mods` folder. No script hook is needed.
 
@@ -13,15 +12,15 @@ Everything is set in a menu inside the game. It is one DLL in VODKA's `mods` fol
   so that the downbeat lands when it reaches Jason. The mod checks his pose first: if he isn't posing, the song doesn't start.
 - **Early idle camera.** The game's own idle camera starts when you rest Jason, instead of after about 45 seconds,
   and 5 seconds after a switch if he is posing.
-- **Lucia too, if you like.** One switch in the menu gives her all of the above, with the same songs. It is off at first.
+- **Lucia too, if you like.** One switch in the menu gives her all of the above, with the same songs. It is off by default.
 
-Switching while Jason and Lucia are together plays nothing. Neither song plays while a radio is on: Jason's headphones, his car,
-any car within 2 m of its middle, a radio in the room he is in (shops,
-gyms, homes), one within 5 m out in the open, or the music in a club he is in. A radio behind a wall doesn't count.
+Switching while Jason and Lucia are together plays nothing. Neither song plays while a radio is on: headphones, car,
+any car within 2m of its middle, a radio in a room (shops,
+gyms, homes), one within 5m out in the open, or the music in a club. A radio behind a wall doesn't count.
 
 ## Requirements
 
-- GTA VI, Xbox Series build **1.0.2.1**, running on PC through VODKA. The mod checks the build and does nothing on any other.
+- GTA VI, Xbox Series build **1.0.2.1**, running on PC through VODKA.
 - For the idle camera: **Idle Camera** switched on in the game's camera settings.
 - Two songs, see below. **None are included.**
 
@@ -91,9 +90,8 @@ because they don't go through the game's mixer; the game's entry in Windows' vol
 
 - **Antivirus.** Windows Defender may flag the DLL. It is unsigned and hooks functions in the game, which malware also does.
   The mod has no networking code. The source is here, and you can build it yourself.
-- **Story mode only.** It hasn't been tested online, and mods can get an account banned there.
-- **It can break.** It relies on fixed addresses in one build of the game. Save before you try it.
-- **Other mods.** gVIro-Aim opens with RB + D-pad down and F4, so the two don't clash. If another mod uses F7, change `key`.
+- **It can break.** It relies on fixed addresses in one build of the game. Backup your save before you try it.
+- **Other mods.** If another mod uses F7, change `key` in the .ini file.
 - **Problems.** `AuraFarmVIng.log` in the `mods` folder says what the mod did. Each launch overwrites it, so copy it before
   you start the game again.
 
