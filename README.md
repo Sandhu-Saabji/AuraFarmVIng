@@ -120,3 +120,5 @@ sh build.sh
 GPL-3.0-or-later, see [LICENSE](LICENSE). The code in `third_party` keeps its own licenses.
 
 Not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or VODKA. No game files or music are included.
+
+- Code written with [Claude](https://claude.ai) by Anthropic. Idea, direction and in-game testing by Sandhu-Saabji.
