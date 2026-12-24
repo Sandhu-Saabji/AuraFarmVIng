@@ -8,6 +8,7 @@ Everything is set in a menu inside the game. It is one DLL in VODKA's `mods` fol
 
 - **Pose song.** Plays `swag` while Jason is posing: after loading in, after a death, a bust or a mission if he is posing, after
   switching to him, and when you put him in the rest state (hold B / Circle). It stops when he moves.
+  It plays once per pose unless you turn on **Loop swag song**.
 - **Switch song.** Some switches from Lucia to Jason play `aura` instead, from its very start. The camera waits in the air
   so that the downbeat lands when it reaches Jason. The mod checks his pose first: if he isn't posing, the song doesn't start.
 - **Early idle camera.** The game's own idle camera starts when you rest Jason, instead of after about 45 seconds,
@@ -69,6 +70,7 @@ are only there too. The main ones:
 | Section | Setting | What it does |
 | --- | --- | --- |
 | `[song]` | `volume_db` | Loudness of both songs against the game's own radio: 0 = the same, 6 = clearly louder, -6 = clearly quieter |
+| `[song]` | `repeat` | 1 = loop `swag` for as long as the pose lasts |
 | `[switch_song]` | `always` | 0 = alternating, a random mix of the two songs. 1 = always `aura` |
 | `[switch_song]` | `downbeat_at_ms` | Where the downbeat is in your file |
 | `[characters]` | `lucia` | 1 = everything for Lucia too |

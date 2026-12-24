@@ -186,7 +186,7 @@ static void hkDown(Ctx* c) {
 static void gateReset(void) { g_watch = g_cue = g_open = g_kept = g_passed = 0; }
 
 // ---- settings (AuraFarmVIng.ini) ----
-static volatile int cVolume = 60, cFadeIn = 0, cFadeOut = 400, cStartAt = 0, cSwitch = 0;
+static volatile int cVolume = 60, cFadeIn = 0, cFadeOut = 400, cStartAt = 0, cSwitch = 0, cLoop = 0;
 static volatile int sDownbeat = 0, sAlways = 0;  // [switch_song]
 static volatile double cDb = NAN;  // volume_db: against the game's radio. Not in the ini: volume, in percent of the file
 static volatile int cLucia;  // [characters] lucia: everything for her too
@@ -671,7 +671,7 @@ static DWORD WINAPI audioThread(void* x) {
     InterlockedExchange(&g_havePose, have[1]);
     InterlockedExchange(&g_haveSwitch, have[2]);
     enum { IDLE, ON, HELD, FADING } st = IDLE;
-    int now = 0, for_ = 0;  // the song in the deck, and for whom: 0 the game, or what the menu asked for
+    int now = 0, for_ = 0, loop = -1;  // the song in the deck, and for whom: 0 the game, or what the menu asked for
     ULONGLONG fadeEnd = 0;
     for (;; WaitForSingleObject(g_wake, 10)) {
         // No look at the game for half a second: it is frozen, loading hard or paused
@@ -684,6 +684,11 @@ static DWORD WINAPI audioThread(void* x) {
         if (ask) want = ask > 2 ? 2 : ask;
         const int hold = !ask && (g_pause || away), other = want != now || ask != for_;
         setVolumes(songs, have);
+        if (have[1] && loop != cLoop) {
+            loop = cLoop, ma_sound_set_looping(&songs[1], loop);
+            // Turned on while he still poses and the song is over: start it again
+            if (loop && st == ON && now == 1 && ma_sound_at_end(&songs[1])) ma_sound_seek_to_pcm_frame(&songs[1], from[1]), ma_sound_start(&songs[1]);
+        }
         if (st == ON && other) {
             ma_sound_set_fade_in_milliseconds(&songs[now], -1, 0, cFadeOut);
             fadeEnd = GetTickCount64() + cFadeOut + 20, st = FADING;
@@ -733,7 +738,7 @@ static double settingNum(const wchar_t* section, const wchar_t* key, double def,
 static void readSettings(void) {
     cVolume = setting(L"song", L"volume", 60, 0, 100), cFadeIn = setting(L"song", L"fade_in_ms", 0, 0, 10000);
     cFadeOut = setting(L"song", L"fade_out_ms", 400, 0, 10000), cStartAt = setting(L"song", L"start_at_ms", 0, 0, 3600000);
-    cSwitch = setting(L"song", L"play_after_switch", 0, 0, 1);
+    cLoop = setting(L"song", L"repeat", 0, 0, 1), cSwitch = setting(L"song", L"play_after_switch", 0, 0, 1);
     cDb = settingDb(L"song");
     sDownbeat = setting(L"switch_song", L"downbeat_at_ms", 0, 0, 3600000);
     sAlways = setting(L"switch_song", L"always", 0, 0, 1);

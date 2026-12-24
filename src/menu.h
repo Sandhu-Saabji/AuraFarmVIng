@@ -134,6 +134,7 @@ typedef struct {
 } Row;
 static const Row kRows[] = {
     {L"Songs", L"Song Volume", L"For both songs. 0 dB is as loud as the game's radio.", K_DB, 0, &cDb, L"song", L"volume_db", -30, 20, 1, 1},
+    {0, L"Loop swag song", L"On: it starts again for as long as the pose lasts. Off: it plays once per pose.", K_SWITCH, &cLoop, 0, L"song", L"repeat", 0, 1, 1, 0},
     {0, L"Song on switch", L"Alternating: a random mix of swag and aura. Aura: always aura.", K_SONGS, &sAlways, 0, L"switch_song", L"always", 0, 1, 1, 0},
     {0, L"Downbeat on Character Switch", L"Where the hit is in your file. Hold to go faster. The value lights up on the downbeat when you listen.", K_SECONDS_MS, &sDownbeat, 0, L"switch_song", L"downbeat_at_ms", 0, 3600000, 1, 3},
     {L"Radio", L"No song while radio is audible", L"Your headphones, your car, and any radio or club music close to you.", K_SWITCH, &cSilent, 0, L"radio", L"stay_silent", 0, 1, 1, 0},
