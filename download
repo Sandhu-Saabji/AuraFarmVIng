@@ -1,0 +1,8 @@
+# Your own songs and anything the mod writes: never commit these
+*.mp3
+*.wav
+*.flac
+*.log
+*.bin
+*.dll
+*.zip
